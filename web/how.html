@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the money moves, The Wait Bill</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="index.html">The Wait Bill</a>
+    <nav><a href="index.html">The shelter</a><a href="calculator.html">For rescuers</a></nav>
+  </header>
+
+  <section class="page-head">
+    <h1>How the money moves</h1>
+    <p class="lede">Who pays, where the money sits, when it reaches a shelter, and what stops it going
+      anywhere else.</p>
+  </section>
+
+  <article class="prose">
+    <h2>Who pays</h2>
+    <p>Donors pay for days of care for one animal. A sponsor pays into a matching pool. Nobody else pays:
+      shelters, rescuers and adopters are charged nothing, and nothing is taken out of a donor's gift.</p>
+
+    <h2>What a gift buys</h2>
+    <p>One day of care for one animal, at RM 3. That is what Malaysian shelters say an animal costs them.
+      Seberang Perai SPCA reported up to RM 120,000 a month for 1,400 dogs and 350 cats, which is RM 2.29 per
+      animal per day. New Life Animal Shelter reported RM 25,000 a month for about 280 animals, RM 2.98.</p>
+    <p>The rate belongs to the shelter, not to the listing. The platform sets it once from the shelter's own
+      accounts. Whoever writes an animal's profile cannot type a price.</p>
+    <p class="source">Sources: Free Malaysia Today, 27 Jul 2026, “How Penang animal shelter with no-kill policy
+      cares for 1,700 strays”; Bone Appetit Malaysia campaign post on New Life Animal Shelter, 17 Apr 2026
+      (a retailer's post, not audited accounts). Division by 30 days is ours.</p>
+
+    <h2>How a donor pays</h2>
+    <p>By DuitNow QR, with the 1.5% fee added on top and shown before paying, so every ringgit of the gift
+      itself goes to care. A week is RM 21.00 plus RM 0.32.</p>
+    <p>Online banking through FPX is the usual button on Malaysian donation pages, and it is the wrong one
+      here. It costs a flat RM 1.25 a payment, which is 42% of a one-day gift.</p>
+    <p class="source">Source: Billplz published pricing, free plan, read 28 Dec 2026. FPX RM 1.25 per payment;
+      DuitNow QR and e-wallets 1.5%; QR and wallets need a separate application.</p>
+
+    <h2>Where the money sits</h2>
+    <p>A gift is not handed over on the day it is made. It is held, and once a week the shelter is paid for
+      the days each covered animal actually spent in its care that week. Cover bought late still pays for
+      days already spent, so a shelter that fed an animal out of its own pocket can be made whole.</p>
+
+    <h2>When an animal goes home early</h2>
+    <p>The best outcome leaves days unspent. Up to two weeks of them (RM 42) go to the shelter as a going-home
+      grant towards vaccination, neutering and transport. The rest moves to whichever animal at the same
+      shelter is now predicted to wait longest, and the donor is told who that is. If nobody at the shelter
+      has an open bill, the days wait in the shelter's general care fund.</p>
+
+    <h2>When an animal waits longer than predicted</h2>
+    <p>The prediction sizes the request. It does not cap it. Once an animal passes its predicted wait, its
+      bill runs a week ahead of today for as long as it is there.</p>
+
+    <h2>What the sponsor's money does</h2>
+    <p>It doubles donor days, one for one, on the third of the roster predicted to wait longest, until the
+      pool is spent. Those are the animals donors reach last, so that is where a second ringgit moves
+      the most.</p>
+    <p>One for one is enough. In a field experiment on more than 50,000 past donors, offering a match raised
+      the share who gave from 1.8% to 2.2% and revenue per letter by 19%, and richer matches of two or three
+      to one did no better.</p>
+    <p class="source">Source: Karlan and List, “Does Price Matter in Charitable Giving?”, American Economic
+      Review, 2007.</p>
+
+    <h2>What stops abuse</h2>
+    <table>
+      <thead><tr><th>Risk</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A lister inflates an animal's bill</th>
+          <td>The daily rate is fixed per shelter. The predicted wait only decides the order on the page and
+            the size of the request. Payouts follow days actually spent in care.</td></tr>
+        <tr><th scope="row">A listing for an animal that is not there</th>
+          <td>Shelters are paid a week in arrears, and only while a dated photo check-in arrives each
+            fortnight. A missed check-in pauses payouts and the held days move on. The most one false
+            listing can take before that is a few weeks of one animal's rate.</td></tr>
+        <tr><th scope="row">Holding on to an animal to keep the income</th>
+          <td>The rate covers cost and nothing more, and an adoption pays the going-home grant. A shelter is
+            never better off keeping an animal than placing it.</td></tr>
+        <tr><th scope="row">Making a profile worse to climb the page</th>
+          <td>Climbing brings cover for real days, not profit. The estimate is taken from the profile as first
+            published; later edits can shorten a predicted wait but not lengthen it.</td></tr>
+        <tr><th scope="row">Stolen cards tested with tiny gifts</th>
+          <td>There is no card form. DuitNow QR is approved inside the donor's own banking app.</td></tr>
+        <tr><th scope="row">Fake gifts to drain the sponsor pool</th>
+          <td>A match is only released against a paid donor day, so draining the pool costs the same amount
+            again, all of it paid to shelters. Matched days are capped per payer per week.</td></tr>
+        <tr><th scope="row">A donor wants the money back</th>
+          <td>Held days can be refunded until the week they are paid out.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What is real in this prototype</h2>
+    <table>
+      <thead><tr><th>Part</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Predicted waits</th><td>Real. The model runs in this browser.</td></tr>
+        <tr><th scope="row">The rules on this page for gifts, matching, weekly payout, going-home grant and
+          moving unused days</th><td>Real code, with tests. The shelter page runs it.</td></tr>
+        <tr><th scope="row">Payment</th><td>Simulated. Pay records the gift and charges nothing.</td></tr>
+        <tr><th scope="row">Time and adoptions</th><td>Simulated. A button advances the clock a week;
+          another marks an animal as gone home.</td></tr>
+        <tr><th scope="row">The animals, the shelter and the sponsor pool</th><td>Invented for the demo.</td></tr>
+        <tr><th scope="row">A payment gateway, a held account, payouts to shelters, photo check-ins,
+          messages to donors, per-payer caps, refunds, freezing the estimate at first publication</th>
+          <td>Described here, not built.</td></tr>
+      </tbody>
+    </table>
+    <p>Holding donor money before paying it out is regulated. A launch would need a licensed payment
+      partner and local legal advice, neither of which this prototype has.</p>
+  </article>
+
+  <p class="small foot">A prototype. The shelter and its animals are invented, and payments are simulated.</p>
+</body>
+</html>

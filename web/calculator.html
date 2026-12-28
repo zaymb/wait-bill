@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate a wait, The Wait Bill</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="index.html">The Wait Bill</a>
+    <nav><a href="index.html">The shelter</a><a href="how.html">How the money moves</a></nav>
+  </header>
+  <p id="notice" class="notice" hidden></p>
+
+  <section class="page-head">
+    <h1>How long will this one wait?</h1>
+    <p class="lede">Describe an animal in your care. The model estimates how long it is likely to wait for a
+      home and what that wait costs. Donors cover days of it.</p>
+  </section>
+
+  <main>
+    <form id="pet" autocomplete="off">
+      <h2>The animal</h2>
+      <div class="row">
+        <label>Name <input name="Name" value="Kopi"></label>
+        <label>Species
+          <select name="Type"><option value="1">Dog</option><option value="2">Cat</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Age in months <input name="Age" type="number" min="0" max="255" value="36"></label>
+        <label>Breed
+          <select name="Breed1"><option value="307">Mixed breed</option><option value="0">Other or pure breed</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Sex
+          <select name="Gender"><option value="1">Male</option><option value="2">Female</option></select>
+        </label>
+        <label>Adult size
+          <select name="MaturitySize"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Health
+          <select name="Health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select>
+        </label>
+        <label>Photos on the listing <input name="PhotoAmt" type="number" min="0" max="30" value="2"></label>
+      </div>
+      <div class="row three">
+        <label>Vaccinated
+          <select name="Vaccinated"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select>
+        </label>
+        <label>Dewormed
+          <select name="Dewormed"><option value="1" selected>Yes</option><option value="2">No</option><option value="3">Not sure</option></select>
+        </label>
+        <label>Sterilised
+          <select name="Sterilized"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select>
+        </label>
+      </div>
+      <label>Listing description
+        <textarea name="Description" rows="4">Found near the market, a little shy at first. Good with other dogs.</textarea>
+      </label>
+    </form>
+
+    <section id="result" aria-live="polite">
+      <h2>The wait</h2>
+      <p class="figure"><span id="days">–</span> <span class="unit">days in care, expected, in the first 100</span></p>
+      <p class="sub"><span id="still">–</span> chance of still waiting after 100 days</p>
+
+      <ol id="bands" class="bands"></ol>
+
+      <h2>The bill</h2>
+      <label class="inline">Care cost per day, set by the shelter
+        <span class="money-input">RM <input id="cost" type="number" min="0" step="0.5" value="3"></span>
+      </label>
+      <p class="figure"><span class="unit">RM</span> <span id="bill">–</span></p>
+
+      <div class="meter" role="img" aria-label="Days covered so far">
+        <div id="covered" class="meter-fill"></div>
+      </div>
+      <p class="sub"><span id="coveredDays">0</span> of <span id="totalDays">–</span> days covered</p>
+
+      <div class="actions">
+        <button type="button" data-days="1">Cover a day</button>
+        <button type="button" data-days="7">Cover a week</button>
+        <button type="button" data-days="30">Cover a month</button>
+      </div>
+      <p class="small">Payments here are simulated. Nothing is charged.</p>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

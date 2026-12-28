@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# Competition data must not be redistributed (rules B.4): never commit it.
+data/*
+!data/README.md
+# Synthetic stand-in rows and anything trained on them are throwaway.
+model/out-synth/
+# Parity rows are raw competition rows.
+model/out/
+node_modules/
+tmp/*
+!tmp/.gitkeep
+web/model-synth/
+notebook/out/
+# Local editor and preview settings.
+.claude/

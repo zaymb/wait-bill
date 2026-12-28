@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Wait Bill</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="index.html">The Wait Bill</a>
+    <nav><a href="how.html">How the money moves</a><a href="calculator.html">For rescuers</a></nav>
+  </header>
+  <p id="notice" class="notice" hidden></p>
+
+  <section class="hero">
+    <h1>The ones who wait longest</h1>
+    <p class="lede">Most adoption pages put the animals most likely to find a home at the top. This one is
+      sorted the other way. Each animal has a predicted wait and a bill for it, and you can cover a day,
+      a week or a month.</p>
+    <p class="small">A prototype. The shelter and its animals are invented, and payments are simulated.</p>
+  </section>
+
+  <ol id="roster" class="roster" aria-live="polite"></ol>
+
+  <dl class="tab" aria-live="polite">
+    <div><dt>days of care this shelter expects to pay for, at <span id="rate"></span> a day</dt><dd id="sumDays">–</dd></div>
+    <div><dt>days covered so far</dt><dd id="sumCovered">0</dd></div>
+    <div><dt>held for days not yet spent</dt><dd id="sumHeld">–</dd></div>
+    <div><dt>paid to the shelter</dt><dd id="sumPaid">–</dd></div>
+    <div><dt>left in the sponsor's matching pool</dt><dd id="sumPool">–</dd></div>
+    <div><dt>days the shelter paid for itself</dt><dd id="sumUnpaid">–</dd></div>
+  </dl>
+  <p class="key"><i></i>paid to the shelter<i></i>held for days ahead</p>
+
+  <section class="demo" aria-label="Demo controls">
+    <p><strong>Demo clock: day <span id="clock">0</span>.</strong> Time does not pass on its own in this prototype.
+      Advancing a week runs the weekly payout. “Went home” under an animal marks it as adopted today.</p>
+    <button type="button" id="advance" class="ghost">Advance a week</button>
+  </section>
+
+  <ol id="rest" class="roster" aria-live="polite"></ol>
+
+  <section id="homeSection" class="log-section" hidden>
+    <h2>Gone home</h2>
+    <ul id="home" class="log"></ul>
+  </section>
+
+  <section id="ledgerSection" class="log-section" hidden>
+    <h2>Where the money went</h2>
+    <ol id="ledger" class="log"></ol>
+  </section>
+
+  <p class="small foot">Payments are simulated and nothing is charged. This page's ledger is kept in this browser only.
+    Pet portraits: DiceBear Dogs and Cats, CC0 1.0.
+    <button type="button" id="reset" class="link">Start the demo again</button></p>
+
+  <dialog id="checkout">
+    <form method="dialog">
+      <h2>Cover <span id="coDays"></span> for <span id="coName"></span></h2>
+      <table class="bill">
+        <tbody>
+          <tr><th scope="row" id="coCareLabel"></th><td id="coCare"></td></tr>
+          <tr id="coMatchRow"><th scope="row" id="coMatchLabel"></th><td>paid by the sponsor</td></tr>
+          <tr><th scope="row">DuitNow QR fee, 1.5%</th><td id="coFee"></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">You pay</th><td id="coTotal"></td></tr>
+        </tfoot>
+      </table>
+      <p class="small" id="coPromise"></p>
+      <p class="small">Simulated payment. Pressing Pay records the days on this page and charges nothing.</p>
+      <div class="actions">
+        <button value="pay">Pay</button>
+        <button value="cancel" class="ghost">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/shelter.js"></script>
+</body>
+</html>
