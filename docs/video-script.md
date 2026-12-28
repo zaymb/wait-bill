@@ -1,3 +1,26 @@
+# Highlight edition · 2:40
+
+Run `node tools/make_motion.mjs` on macOS with Node 22+, Chrome, ffmpeg
+(libx264), ffprobe and the original 34 voice clips, manifest and music in
+`tmp/voice/`. Use `--proof` to review one frame per spoken line.
+The output is `tmp/video/wait-bill-motion.mp4`. Keep a copy outside that
+directory before using the legacy recorder, which clears the directory.
+
+| Start | Picture |
+|---|---|
+| 0:00 | Five portraits reverse order. Uncle Lim’s 77 days become RM 231. |
+| 0:20 | The full roster reveals two 77-day waits and Kaya at 29 days. |
+| 0:37 | Five time bands, grouped validation, calibration and the day-100 comparison. The four log losses come from the local executed notebook, as in the writeup. |
+| 1:02 | Median bill error before and after shelter correction, simulated year. |
+| 1:11 | Real demo checkout. Follow the care, match, fee and total, then simulate both gifts. |
+| 1:36 | Two weekly payouts. Show Uncle Lim’s 14 paid days and 46 held days. |
+| 1:47 | Roti goes home. Fourteen days go with him and two move to Uncle Lim. |
+| 2:01 | Highlight the corresponding entries in the browser ledger. |
+| 2:16 | First load, free and metered hosting costs and illustrative gifts. |
+| 2:33 | Demo and source URLs. |
+
+## Original recording notes
+
 # Demo video: shot list and narration
 
 *Limit 3 minutes. Narration below is about 390 words, roughly 2:45 at an even pace.

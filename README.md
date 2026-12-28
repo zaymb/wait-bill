@@ -212,6 +212,9 @@ From the official rules and overview, read 26-28 Dec 2026:
 ## Licence
 
 Code is under the MIT licence (`LICENSE`). The pet portraits in `web/img/pets/` are
-from DiceBear's Dogs and Cats sets, CC0 1.0. The video's narration and music were
+from DiceBear's [Dogs](https://www.dicebear.com/styles/dogs/) and
+[Cats](https://www.dicebear.com/styles/cats/) sets, CC0 1.0. The highlight
+edition reuses these portraits and adds original charts and screen captures
+of this demo. The video's narration and music were
 generated with ElevenLabs under a paid plan; the audio files are not in this repository. The competition data is not in this
 repository and is not covered by either.
