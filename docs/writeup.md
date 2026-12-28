@@ -4,7 +4,7 @@
 
 **Subtitle:** Predict how long each shelter animal will wait, price the wait, and let donors pay it down, longest wait first.
 
-Live demo: TODO · Notebook: TODO · Video: TODO · Code: TODO
+[Live demo](https://zaymb.github.io/wait-bill/), [notebook](https://www.kaggle.com/code/oldfungus/the-wait-bill-how-long-a-shelter-animal-waits-an), [code](https://github.com/zaymb/wait-bill), video: TODO
 
 ## The problem with "Donate now"
 
