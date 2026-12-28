@@ -36,6 +36,11 @@
 #   RM 440 to shelters.
 #
 # No raw profile rows are printed. Everything shown is an aggregate.
+#
+# The figures quoted in the text are from the run that trained the model shipped in the
+# demo (scikit-learn 1.10.0). Under another scikit-learn version the trees come out
+# slightly different, so a table below can differ from the sentence beside it in the
+# third decimal. The first code cell prints the versions this run used.
 
 # %%
 import json
@@ -54,6 +59,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 T0 = time.time()
+import sklearn
+print(f"scikit-learn {sklearn.__version__}, numpy {np.__version__}, pandas {pd.__version__}")
 pd.set_option("display.float_format", lambda v: f"{v:,.3f}")
 plt.rcParams.update({"figure.figsize": (7, 3.6), "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.alpha": 0.25, "font.size": 10})
