@@ -18,6 +18,7 @@ const W = 1280,
   H = 720,
   SCALE = 1.5;
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
 import { once } from "node:events";
 import { basename } from "node:path";
 const clips = Object.entries(
@@ -26,21 +27,30 @@ const clips = Object.entries(
 const music = join(ROOT, "tmp/voice/music.mp3");
 for (const [bin, arg] of [
   [CHROME, "--version"],
+  ["python3", "--version"],
   ["ffmpeg", "-version"],
   ["ffprobe", "-version"],
 ])
   if (spawnSync(bin, [arg]).status !== 0) throw Error(bin);
 const replacements = new Map([
   [10, "10-petfinder-dot-my.mp3"],
+  [31, "31-shelter-v3.mp3"],
+  [32, "32-shelter-v3.mp3"],
   [34, "34-closing-falling.mp3"],
 ]);
 // Allow the payment confirmation and the second weekly settlement to read.
 const holds = new Map([
   [21, 2.55],
-  [22, 2.87],
+  [22, 4.07],
 ]);
 let length = 0.38;
 const cues = clips.map(([line, { file, seconds }], i) => {
+  if (i === 30)
+    line =
+      "The model runs in your browser. The first load is about 142 kilobytes.";
+  if (i === 31)
+    line =
+      "On free static hosting, a thousand visitors cost nothing to serve. There’s no inference bill.";
   file = join(ROOT, "tmp/voice", basename(file));
   if (replacements.has(i + 1)) {
     file = join(OUT, "voice-fix", replacements.get(i + 1));
@@ -101,7 +111,20 @@ const server = createServer((req, res) => {
     res.writeHead(404);
     return res.end();
   }
-  let body = readFileSync(file);
+  // Same gzip implementation and level used for the project's hosting estimate.
+  const packed = spawnSync(
+    "python3",
+    [
+      "-I",
+      "-c",
+      "import sys,gzip;sys.stdout.buffer.write(gzip.compress(sys.stdin.buffer.read(),5))",
+    ],
+    { input: readFileSync(file) },
+  );
+  if (packed.status !== 0) throw Error("gzip failed");
+  const body = packed.stdout;
+  res.setHeader("content-encoding", "gzip");
+  res.setHeader("content-length", body.length);
   send(body, TYPES[extname(file)] ?? "application/octet-stream");
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
@@ -178,7 +201,23 @@ await cdp("Emulation.setDeviceMetricsOverride", {
 });
 try {
   await cdp("Page.navigate", { url: BASE + "/web/index.html" });
-  await sleep(650);
+  await js(`new Promise((resolve,reject)=>{
+    const end=performance.now()+12000;
+    function ready(){if(document.querySelectorAll(".pet").length===16)resolve(true);
+      else if(performance.now()>end)reject(Error("Roster not ready"));
+      else setTimeout(ready,60)}
+    ready();
+  })`);
+  await js(
+    "Promise.all([...document.images].map(im=>im.decode())).then(()=>true)",
+  );
+  const payload = await js(
+    `performance.getEntries().filter(e=>e.name.startsWith(location.origin+'/web/')&&e.encodedBodySize).map(e=>e.encodedBodySize)`,
+  );
+  const bytes = payload.reduce((a, b) => a + b, 0);
+  console.log("First load", payload.length, bytes);
+  if (payload.length !== 24 || Math.round(bytes / 1000) !== 142)
+    throw Error("Review page weight and narration");
   const shots = {};
   const roster = await js(
     `[...document.querySelectorAll('.pet')].map(p=>[p.querySelector('h2').innerText,+p.querySelector('.cal b').innerText,p.querySelector('img').getAttribute('src')])`,
@@ -213,6 +252,14 @@ try {
     await js(expr + ".click()");
     await sleep(220);
   }
+  const openingRect = await js(
+    `[q('.lead').getBoundingClientRect().x-6,0,q('.lead').offsetWidth+12,q('.lead').getBoundingClientRect().bottom+6]`,
+  );
+  const first = await cdp("Page.captureScreenshot", { format: "png" });
+  shots.shelter = {
+    rects: [openingRect],
+    src: "data:image/png;base64," + first.data,
+  };
   const lead = "q('.lead')",
     month = ".actions button:nth-child(3)",
     pay = "button[value=pay]";
@@ -229,16 +276,35 @@ try {
       "#coTotal",
       pay,
     ]);
+    if (
+      !(await js(
+        "q('#coTotal').textContent==='RM 91.35' && q('#coSummary').innerText.startsWith('" +
+          (k === "lim" ? 60 : 30) +
+          " days')",
+      ))
+    )
+      throw Error("Checkout changed");
     await click("q('" + pay + "')");
-    await capture(k + "Paid", p, [".left", ".meter"]);
+    await capture(k + "Paid", p, [".left", ".meter", ".receipt"]);
   }
   for (let i = 0; i < 3; i++) {
     await capture("week" + i, "q('.demo')", ["#advance", "#clock"]);
+    if (i) {
+      if (
+        !(await js(
+          "q('#payout').innerText.startsWith('Day " +
+            i * 7 +
+            " · Weekly payout: RM 42')",
+        ))
+      )
+        throw Error("Check payout");
+      await capture("payout" + i, "q('#payout')", []);
+    }
     if (i < 2) await click("q('#advance')");
   }
   await capture("home", "roti()", [".went-home"]);
   await click("roti().querySelector('.went-home')");
-  await capture("log", "q('#ledgerSection')", ["li"]);
+  await capture("log", "q('#ledgerSection')", ["li", "li:nth-child(2)"]);
   console.log(await js("q('#ledger').innerText"));
   if (
     !(await js("q('#ledger').innerText.includes('2 days moved to Uncle Lim')"))
@@ -261,9 +327,22 @@ try {
   const frame = async (t) =>
     Buffer.from(await js("render(" + t + ")"), "base64");
   if (process.argv.includes("--proof")) {
+    for (const [i, offset] of [
+      [15, 1],
+      [21, 5.5],
+      [22, 3.6],
+      [22, 7],
+      [24, 1.55],
+      [28, 2],
+    ]) {
+      writeFileSync(
+        join(OUT, "v3-detail" + i + "-" + offset + ".jpg"),
+        await frame(cues[i - 1].start + offset),
+      );
+    }
     for (const [i, c] of cues.entries())
       writeFileSync(
-        join(OUT, "proof" + String(i + 1).padStart(2, "0") + ".jpg"),
+        join(OUT, "v3-proof" + String(i + 1).padStart(2, "0") + ".jpg"),
         await frame(c.start + c.seconds * 0.72),
       );
   } else {
@@ -299,7 +378,7 @@ try {
       ",volume=0.155,afade=t=in:d=0.6,afade=t=out:st=" +
       (length - 3) +
       ":d=3[m];[vo][m]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[a]";
-    const output = join(OUT, "wait-bill-motion-v2.mp4");
+    const output = join(OUT, "wait-bill-motion-v3.mp4");
     args.push(
       "-filter_complex",
       [...delays, mix].join(";"),

@@ -260,6 +260,11 @@
         p,
       );
     } else {
+      if (n === 9) {
+        const [, , w, h] = shots.shelter.rects[0];
+        shot("shelter", 640, 342, ((519 + 16 * E(0, 2)) * w) / h);
+        return;
+      }
       heading("The biggest bills come first.");
       [0, 1, 2].forEach((id, i) => {
         let a = ease((at(8) - 0.17 * i) / 0.67),
@@ -270,8 +275,8 @@
           0,
           1,
           () => {
-            box(-556, -55, 1112, 110, i || n === 8 ? white : sun, 20, ink, 2);
-            if (!i && n === 9) mark(-280, 19, 540, E(0), 9);
+            box(-556, -55, 1112, 110, white, 20, ink, 2);
+
             big("0" + (i + 1), -492, 3, 38);
             face(id, -375, 0, 82);
             txt(roster[id][0], -291, 0, 38);
@@ -492,16 +497,27 @@
   function checkout() {
     if ((n === 15 && t < 1.51) || n === 20) {
       const paid = n === 20;
-      shot(paid ? "limPaid" : "lim", 640, 337, 1144, 1, E(0.1, 1.25), !paid);
+      const key = paid ? "limPaid" : "lim";
+      const [, , width, height] = shots[key].rects[0];
+      const size = Math.min(1144, ((paid ? 472 : 520) * width) / height);
+      const cy = paid ? 363 : 337;
+      shot(key, 640, cy, size, 1, E(0.1, 1.1), !paid);
       if (paid) {
         tag("60 DAYS HELD", 640, 98, 218);
         let [x, y, w, h] = shots.limPaid.rects[0],
           [l, v, d, f] = shots.limPaid.rects[2],
-          z = 1144 / w;
-        box(68 + (l - x) * z, 337 + (v - y - h / 2) * z, d * z, f * z, mint, 8);
+          z = size / w;
         box(
-          68 + (l - x) * z,
-          337 + (v - y - h / 2) * z,
+          640 - size / 2 + (l - x) * z,
+          cy + (v - y - h / 2) * z,
+          d * z,
+          f * z,
+          mint,
+          8,
+        );
+        box(
+          640 - size / 2 + (l - x) * z,
+          cy + (v - y - h / 2) * z,
           ((d * z * 60) / 77) * E(0, 1.22),
           f * z,
           green,
@@ -516,7 +532,7 @@
         "limBill",
         893,
         332,
-        454,
+        Math.min(454, (524 * 440) / shots.limBill.rects[0][3]),
         idx,
         n < 17
           ? ease((a - 0.4) / 0.6)
@@ -559,32 +575,43 @@
         shot(
           t < 1.35 ? "roti" : "rotiPaid",
           640,
-          339,
-          1140,
-          1,
+          324,
+          1120,
+          t < 1.35 ? 1 : 3,
           t < 1.35 ? E(0, 1) : E(4.04, 0.5),
           t < 1.35,
         );
         if (t > 4.04)
           group(
             640,
-            535,
+            555,
             0,
             1,
             () => tag("30 DAYS HELD    /    RM 90", 0, 0, 342),
             E(4.04, 0.5),
           );
       } else {
-        shot("rotiBill", 881, 332, 488, 5, E(3.05, 0.78), true);
+        shot(
+          "rotiBill",
+          881,
+          332,
+          Math.min(488, (524 * 440) / shots.rotiBill.rects[0][3]),
+          5,
+          E(3.05, 0.78),
+          true,
+        );
         face(9, 335, 240, 205);
         big("30 days", 335, 431, 82);
         tag("NO SPONSOR MATCH", 335, 531, 281);
       }
     } else if (n === 22) {
-      heading("Uncle Lim’s weekly payout", "RM 3 per day in care");
+      heading(
+        "Two pets, one weekly payout",
+        "Uncle Lim and Roti   /   RM 3 per pet per day",
+      );
       // One click, then a visible settlement. The second week advances on the timeline.
-      const week1 = E(1.27, 1.24),
-        week2 = E(3.86, 1.32);
+      const week1 = E(1.27, 1.05),
+        week2 = E(4.47, 1.26);
       const days = Math.round(7 * week1) + Math.round(7 * week2);
       for (let i = 0; i < 14; i++) {
         const x = 99 + 76 * i + (i >= 7 ? 90 : 0);
@@ -595,39 +622,45 @@
       for (let i = 0; i < 2; i++) {
         const x = 359 + 622 * i,
           complete = days >= 7 * (i + 1);
-        if (complete) mark(x - 128, 366, 256, E(i ? 5.18 : 2.51, 0.45), 16);
+        if (complete) mark(x - 128, 366, 256, E(i ? 5.73 : 2.32, 0.45), 16);
         mid(
-          "Week " + (i + 1) + (complete ? "   + RM 21" : ""),
+          "Week " + (i + 1) + (complete ? "   + RM 42" : ""),
           x,
           359,
           29,
           ink,
         );
       }
-      if (t < 2.62) {
-        shot(
-          t < 1.27 ? "week0" : "week1",
-          640,
-          498,
-          1140,
-          t < 1.27 ? 1 : 2,
-          t < 1.27 ? E(0.28, 0.93) : E(1.27, 0.48),
-          t < 1.27,
-        );
+      if (t < 1.27) {
+        shot("week0", 640, 498, 1140, 1, E(0.28, 0.93), true);
       } else {
+        const second = t >= 4.47;
+        const phase =
+          E(second ? 5.6 : 2.19, 0.4) * (second ? 1 : 1 - E(4.15, 0.32));
+        const y = 453 + 16 * (1 - phase);
         group(
           640,
-          500 + 24 * (1 - E(2.62, 0.4)),
+          y,
           0,
           1,
           () => {
-            box(-537, -68, 1074, 136, white, 24);
-            face(0, -453, -2, 86);
-            txt("Day " + days, -366, 0, 43);
-            mid("Paid to the shelter", 33, 0, 29, soft);
-            big("RM " + days * 3, 381, 2, 64, green);
+            face(0, -391, 0, 55);
+            mid("Uncle Lim   RM 21", -216, 1, 27);
+            mid("+", 0, 0, 38, green);
+            face(9, 110, 0, 55);
+            mid("Roti   RM 21", 251, 1, 27);
           },
-          E(2.62, 0.4),
+          phase,
+        );
+        group(
+          0,
+          14 * (1 - phase),
+          0,
+          1,
+          () => {
+            shot(second ? "payout2" : "payout1", 640, 555, 1150);
+          },
+          phase,
         );
       }
     } else {
@@ -726,16 +759,7 @@
   }
   function ledger() {
     if (n === 27 || n === 28) {
-      shot("log", 640, 336, 1150, n === 27 ? 1 : 0, E(0, 0.76));
-      if (n === 28) {
-        let a = shots.log.rects;
-        const y =
-          336 + ((a[1][1] - a[0][1] - a[0][3] / 2 + a[1][3]) * 1150) / 1064;
-        g.save();
-        g.globalCompositeOperation = "multiply";
-        box(77, y + 7, 1110 * E(0, 0.68), 53, "#ffe395", 6);
-        g.restore();
-      }
+      shot("log", 640, 336, 1150, n === 27 ? 1 : 2, E(0, 0.76));
       return;
     }
     heading("What sets the payout?");
@@ -768,15 +792,15 @@
       box(87, 212, 1106, 328, white, 25, ink, 3);
       [red, sun, green].forEach((c, i) => dot(129 + i * 30, 245, 9, c));
       box(97, 272, 1086, 2, light);
-      big("140 KB", 371, 379, 113, green);
-      mid("First load", 371, 480, 29);
+      big("142 KB", 371, 379, 113, green);
+      mid("First load · gzip", 371, 480, 29);
       big("0", 912, 379, 113);
       mid("Further server requests", 912, 480, 29);
       box(275, 239, 855 * E(0.1, 2), 12, green, 8);
     } else if (n === 32) {
       heading(
         "Serving 1,000 monthly users",
-        "Three uncached visits each   /   0.40 GB transferred",
+        "Three uncached visits each   /   0.425 GB transferred",
       );
       big("US$0", 325, 348, 144, green);
       mid("Free static hosting", 325, 465, 32);
@@ -786,7 +810,7 @@
         0,
         1,
         () => {
-          big("US$0.05", 0, 0, 121);
+          big("US$0.06", 0, 0, 121);
           mid("At US$0.13 per GB", 0, 117, 32);
         },
         E(1.9, 0.8),

@@ -1,25 +1,39 @@
-# Highlight edition · 2:44
+# Shelter edition · 2:46
 
-Run `node tools/make_motion.mjs` on macOS with Node 22+, Chrome, ffmpeg
+Run `node tools/make_motion.mjs` on macOS with Node 22+, Chrome, Python 3, ffmpeg
 (libx264), ffprobe and the original 34 voice clips, manifest and music in
 `tmp/voice/`. Use the revised reads in `tmp/video/voice-fix/` for clips 10
-(`10-petfinder-dot-my.mp3`) and 34 (`34-closing-falling.mp3`). Use `--proof` to review one frame per spoken line.
-The output is `tmp/video/wait-bill-motion-v2.mp4`. Keep a copy outside that
+(`10-petfinder-dot-my.mp3`), 31 and 32 (`31-shelter-v3.mp3`, `32-shelter-v3.mp3`), and 34 (`34-closing-falling.mp3`). Use `--proof` to review one frame per spoken line.
+The output is `tmp/video/wait-bill-motion-v3.mp4`. Keep a copy outside that
 directory before using the legacy recorder, which clears the directory.
 
 | Start | Picture |
 |---|---|
 | 0:00 | Five portraits reverse order. Uncle Lim’s 77 days become RM 231. |
-| 0:20 | The full roster reveals two 77-day waits and Kaya at 29 days. |
+| 0:20 | The full roster reveals two 77-day waits and Kaya at 29 days. Cut to the shelter homepage. |
 | 0:37 | Five time bands, grouped validation, calibration and the day-100 comparison. The four log losses come from the local executed notebook, as in the writeup. |
 | 1:01 | Median bill error before and after shelter correction, simulated year. |
 | 1:10 | Real demo checkout. Follow the care, match, fee and total, then simulate both gifts. |
 | 1:34 | Hold on Roti’s confirmation. Leave 2.55 seconds between voice clips. |
-| 1:38 | One click starts the weekly timeline. Show RM 21 after seven days and RM 42 after fourteen. Show Uncle Lim’s 14 paid days and 46 held days. |
-| 1:51 | Roti goes home. Days 15–28 go with him (RM 42). Days 29–30 move to Uncle Lim (RM 6). |
-| 2:05 | Highlight the corresponding entries in the browser ledger. |
-| 2:20 | First load, free and metered hosting costs and illustrative gifts. |
-| 2:38 | Demo and source URLs. |
+| 1:38 | One click starts the weekly timeline. The shelter receives RM 42 each week, RM 21 for each pet. Show both weekly receipts. Show Uncle Lim’s 14 paid days and 46 held days. |
+| 1:52 | Roti goes home. Days 15–28 go with him (RM 42). Days 29–30 move to Uncle Lim (RM 6). |
+| 2:07 | Highlight the corresponding entries in the browser ledger. |
+| 2:21 | First load, free and metered hosting costs and illustrative gifts. |
+| 2:40 | Demo and source URLs. |
+
+### Local first load
+
+Chrome measured 141,518 bytes of compressed content across 24 requests
+on the redesigned shelter page, including the 16 portraits. The recording
+server uses Python gzip level 5, excluding headers and browser favicon probes.
+At three cold visits per user this gives 0.424554 GB per 1,000 users.
+At USD 0.13/GB, USD 0.05519 rounds to six cents. The published site may
+use a different compression configuration.
+
+The revised voice takes use the same Matilda settings as the original.
+
+- 31. The model runs in your browser. The first load is about a hundred and forty-two kilobytes.
+- 32. On free static hosting, a thousand visitors cost nothing to serve. There’s no inference bill.
 
 ## Original recording notes
 
