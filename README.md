@@ -107,6 +107,9 @@ Deployment Award.
   `tools/make_video.mjs` records it from the real page in headless Chrome, with
   captions and no voice (2:50, written to `tmp/video/`, not committed).
   The video is at <https://youtu.be/QX-aHk1CC2U>.
+- Submitted to the hackathon on 28 Dec 2026 as the writeup "The Wait Bill"; it can be
+  edited until the deadline. The Kaggle notebook has run end to end there (2 min 44 s)
+  and is still private, so it is not yet linked from the writeup.
 - `docs/media/` holds the writeup's card image (`card.png`, 1120x560, the cover padded to 2:1), the cover image (`cover.png`, 1280x720; `make_cover.mjs`
   writes `cover.html` from the roster and headless Chrome renders it) and six demo
   screenshots in the current look.
