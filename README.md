@@ -221,3 +221,7 @@ edition reuses these portraits and adds original charts and screen captures
 of this demo. The video's narration and music were
 generated with ElevenLabs under a paid plan; the audio files are not in this repository. The competition data is not in this
 repository and is not covered by either.
+
+The wait model in `web/model/` was trained on adoption records from
+[PetFinder.my](https://www.petfinder.my/), provided for the AI Fur Good competition.
+Only the trained trees and two frequency tables are published here.
