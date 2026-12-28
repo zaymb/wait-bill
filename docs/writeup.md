@@ -77,7 +77,7 @@ The demo never contacts PetFinder.my and ships no competition data, only tree st
 
 ## Cost and funds
 
-The model is a 307 KB file, 94 KB compressed, evaluated in the visitor's browser; the exported trees reproduce scikit-learn exactly. The whole first load, portraits included, is 134 KB. There is no server and no inference cost.
+The model is a 307 KB file, 100 KB compressed, evaluated in the visitor's browser; the exported trees reproduce scikit-learn exactly. The whole first load, portraits included, is 140 KB. There is no server and no inference cost.
 
 Per 1,000 monthly active users at three uncached visits each, the site transfers 0.4 GB. On a free static host that costs nothing. At a paid rate of USD 0.13 per GB it costs five cents.
 

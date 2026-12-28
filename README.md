@@ -98,7 +98,7 @@ Deployment Award.
   demo. The Pawpularity table shares no key
   with the profiles and its attributes have a cross-validated R2 of zero against
   its score, so it is not used.
-- Cost and funds: first load 134 KB compressed with the portraits, 0.4 GB per 1,000 monthly users,
+- Cost and funds: first load 140 KB compressed with the portraits, measured from the live demo, 0.4 GB per 1,000 monthly users,
   nothing on a free static host. At 1% of visitors giving, about RM 441 per 1,000
   visitors reaches shelters. The giving rate, gift mix and matched share are
   assumptions and are labelled as such.

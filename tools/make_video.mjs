@@ -25,11 +25,11 @@ const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 // ---------- what the browser downloads, measured ----------
 function pageWeight() {
-  // Same count as the notebook and the writeup: gzip level 9 as Python's gzip module does it.
+  // gzip level 5 reproduces what the demo's host (GitHub Pages) sends: 140,398 bytes here against 140,406 measured live.
   const py = `
 import gzip, glob, json
 files = ["index.html", "css/style.css", "js/shelter.js", "js/model.js", "js/load.js", "js/ledger.js", "model/model.json", "data/roster.json"]
-size = lambda f: len(gzip.compress(open(f, "rb").read(), 9))
+size = lambda f: len(gzip.compress(open(f, "rb").read(), 5))
 pets = sorted(glob.glob("img/pets/*.svg"))
 print(json.dumps([[f, size(f)] for f in files] + [[f"img/pets ({len(pets)} portraits)", sum(map(size, pets))]]))`;
   const run = spawnSync("python3", ["-I", "-c", py], { cwd: join(ROOT, "web"), encoding: "utf8" });
@@ -312,7 +312,7 @@ async function film() {
 
   // Cost
   await go("/__weight");
-  await say("The model runs in your browser. The whole page is 134 kilobytes.");
+  await say("The model runs in your browser. The whole page is 140 kilobytes.");
   await say("There is no server and no inference bill: a thousand visitors cost nothing to serve.");
   await go(NB, 1.25);
   await js(`${WIN}.scrollTo(0, ${await topOf(nbOutput("Funds-raised", "table.dataframe"))} - 170), 1`);
