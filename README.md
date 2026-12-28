@@ -104,6 +104,8 @@ Deployment Award.
   assumptions and are labelled as such.
 - `docs/writeup.md` is a full draft at just under 1,500 words (limit 1,500).
   `docs/video-script.md` is the shot list and narration for the 3-minute video.
+  `tools/make_video.mjs` records it from the real page in headless Chrome, with
+  captions and no voice (2:50, written to `tmp/video/`, not committed).
 - `docs/media/` holds the cover image (`cover.png`, 1280x720; `make_cover.mjs`
   writes `cover.html` from the roster and headless Chrome renders it) and six demo
   screenshots in the current look.
