@@ -1,10 +1,10 @@
 # The Wait Bill
 
-*Draft for the Kaggle Writeup. Limit 1,500 words. Links marked TODO are filled in at submission.*
+*Text of the Kaggle Writeup. Limit 1,500 words; Kaggle's counter reads 1,498 for the body below the links.*
 
 **Subtitle:** Predict how long each shelter animal will wait, price the wait, and let donors pay it down, longest wait first.
 
-[Live demo](https://zaymb.github.io/wait-bill/), [notebook](https://www.kaggle.com/code/oldfungus/the-wait-bill-how-long-a-shelter-animal-waits-an), [code](https://github.com/zaymb/wait-bill), video: TODO
+[Live demo](https://zaymb.github.io/wait-bill/), [notebook](https://www.kaggle.com/code/oldfungus/the-wait-bill-how-long-a-shelter-animal-waits-an), [code](https://github.com/zaymb/wait-bill), [video](https://youtu.be/QX-aHk1CC2U)
 
 ## The problem with "Donate now"
 

@@ -106,6 +106,7 @@ Deployment Award.
   `docs/video-script.md` is the shot list and narration for the 3-minute video.
   `tools/make_video.mjs` records it from the real page in headless Chrome, with
   captions and no voice (2:50, written to `tmp/video/`, not committed).
+  The video is at <https://youtu.be/QX-aHk1CC2U>.
 - `docs/media/` holds the writeup's card image (`card.png`, 1120x560, the cover padded to 2:1), the cover image (`cover.png`, 1280x720; `make_cover.mjs`
   writes `cover.html` from the roster and headless Chrome renders it) and six demo
   screenshots in the current look.
