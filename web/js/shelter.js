@@ -1,6 +1,6 @@
 import { loadModel, showNotice, SYNTHETIC_NOTICE } from "./load.js";
 import { predict } from "./model.js";
-import { RULES, adopt, advance, arrears, donate, fresh, matchedIds, quote, target, totals, uncovered, view } from "./ledger.js";
+import { RULES, adopt, advance, arrears, donate, fresh, quote, target, totals, uncovered, view } from "./ledger.js";
 
 const STORE = "waitbill.state.v2";
 const $ = (id) => document.getElementById(id);
@@ -36,13 +36,14 @@ function calendar(days, covered) {
   return cal;
 }
 
-function row(animal, matched, lead) {
+function row(animal, lead) {
   const r = view(state, animal.id);
   const bill = target(state, animal);
   const left = uncovered(state, animal);
   const unpaid = arrears(state, animal);
   const li = el("li", lead ? "pet lead" : "pet");
 
+  li.id = "pet-" + animal.id;
   const face = el("div", "face");
   const img = el("img");
   img.src = `img/pets/${animal.id}.svg`; // DiceBear Dogs and Cats, CC0 1.0; see tools/fetch_portraits.py
@@ -56,12 +57,6 @@ function row(animal, matched, lead) {
     el("p", "meta", `${animal.Type === 1 ? "Dog" : "Cat"}, ${ageText(animal.Age)}. ${Math.round(animal.still * 100)}% chance of still waiting at 100 days.`),
     el("p", "desc", animal.Description),
   );
-  if (lead) {
-    words.append(el("p", "why", `${animal.Name} is first because no one here is expected to wait longer. ` +
-      `A page sorted by popularity would show ${animal.Name} last.`));
-  }
-  if (matched) words.append(el("p", "badge", "A sponsor doubles each day you cover"));
-
   const money = el("div", "money");
   const leftLine = el("p", "left");
   if (left) leftLine.append(el("span", null, rm(left * RULES.rateSen)), ` still uncovered. ${r.pledged} of ${bill} days covered.`);
@@ -81,22 +76,48 @@ function row(animal, matched, lead) {
   if (state.day >= animal.days) notes.push("Past the predicted wait. The bill now runs a week ahead.");
 
   const actions = el("div", "actions");
-  for (const days of [1, 7, 30]) {
-    const give = Math.min(days, left);
-    const label = days === 1 ? "A day" : days === 7 ? "A week" : "A month";
-    const button = el("button", null, lead && give ? `${label}, ${rm(give * RULES.rateSen)}` : label);
+  actions.setAttribute("role", "group");
+  actions.setAttribute("aria-label", "Cover care for " + animal.Name);
+  // Use the same quotes for the cards and checkout, including partial matches.
+  const offers = [];
+  if (left) {
+    for (const days of [1, 7, 30]) {
+      const offer = quote(state, animals, animal.id, days);
+      offers.push(offer);
+      if (offer.days === left) break;
+    }
+  }
+  const matched = offers.some(q => q.matchDays);
+  const fullMatch = matched && offers.every(q => q.matchDays === q.days);
+  if (matched) words.append(el("p", "badge", fullMatch ? "A sponsor doubles your gift" : "Sponsor days vary by gift"));
+  for (const offer of offers) {
+    const { days, amountSen, matchDays } = offer;
+    const label = days === 1 ? "A day" : days === 7 ? "A week" : days === 30 ? "A month" : plural(days);
+    const button = el("button");
+    button.append(el("span", null, label), el("strong", null, rm(amountSen)));
+    if (matched && !fullMatch) button.append(el("span", null, matchDays ? `+ ${plural(matchDays)}` : "No match"));
     button.type = "button";
-    button.disabled = left === 0;
     button.addEventListener("click", () => checkout(animal, days));
     actions.append(button);
   }
   const home = el("button", "link went-home", "Went home (demo)");
   home.type = "button";
-  home.addEventListener("click", () => { adopt(state, animals, animal.id); save(); render(); });
+  home.setAttribute("aria-label", animal.Name + " went home (demo)");
+  home.addEventListener("click", () => {
+    adopt(state, animals, animal.id);
+    save();
+    render();
+    $("homeSection").focus();
+    $("homeSection").scrollIntoView({block: "start"});
+  });
 
   money.append(leftLine, meter);
   if (notes.length) money.append(el("p", "small", notes.join(" ")));
-  money.append(actions, home);
+  if (left) money.append(actions);
+  const receipt = el("p", "receipt");
+  receipt.tabIndex = -1;
+  receipt.hidden = true;
+  money.append(receipt, home);
 
   li.append(face, words, calendar(animal.days, left === 0), money);
   return li;
@@ -138,12 +159,12 @@ function homeText(animal) {
 function render() {
   const open = animals.filter((a) => view(state, a.id).adoptedOn === null);
   const gone = animals.filter((a) => view(state, a.id).adoptedOn !== null);
-  const matched = matchedIds(state, animals);
   const t = totals(state, animals);
 
-  const rows = open.map((a, i) => row(a, matched.has(a.id), i === 0));
+  const rows = open.map((a, i) => row(a, i === 0));
   $("roster").replaceChildren(...rows.slice(0, 1));
   $("rest").replaceChildren(...rows.slice(1));
+  $("daily").textContent = rm(RULES.rateSen);
   $("rate").textContent = rm(RULES.rateSen);
   $("sumDays").textContent = t.expectedDays.toLocaleString("en-MY");
   $("sumCovered").textContent = t.coveredDays.toLocaleString("en-MY");
@@ -154,7 +175,11 @@ function render() {
   $("clock").textContent = state.day;
 
   $("homeSection").hidden = gone.length === 0;
-  $("home").replaceChildren(...gone.map((a) => el("li", null, homeText(a))));
+  const adoptions = state.events.filter(e => e.type === "adopted").reverse();
+  $("home").replaceChildren(...adoptions.map(e => {
+    const pet = animals.find(a => a.id === e.id);
+    return el("li", null, homeText(pet));
+  }));
 
   $("ledgerSection").hidden = state.events.length === 0;
   $("ledger").replaceChildren(...[...state.events].reverse().map((e) => {
@@ -172,25 +197,40 @@ function checkout(animal, days) {
   $("coCareLabel").textContent = `Care, ${plural(q.days)} at ${rm(RULES.rateSen)}`;
   $("coCare").textContent = rm2(q.amountSen);
   $("coMatchRow").hidden = q.matchDays === 0;
-  $("coMatchLabel").textContent = `Sponsor match, ${plural(q.matchDays)} more`;
+  $("coMatchLabel").textContent = `Sponsor adds ${plural(q.matchDays)}`;
+  $("coMatch").textContent = rm2(q.matchDays * RULES.rateSen);
+  $("coSummary").textContent = `${plural(q.days + q.matchDays)} of care for ${animal.Name}`;
   $("coFee").textContent = rm2(q.feeSen);
   $("coTotal").textContent = rm2(q.totalSen);
   $("coPromise").textContent =
-    `All ${rm2(q.amountSen)} goes to ${animal.Name}'s care. It is held and paid to the shelter weekly, only for days ` +
-    `${animal.Name} is actually there. If ${animal.Name} goes home early, up to two weeks of unused days go along as a ` +
-    "going-home grant and the rest moves to the animal waiting longest.";
+    "The shelter is paid weekly for days in care. If adoption comes early, up to 14 unused days go home with the pet. The rest goes to the longest wait.";
   dialog.onclose = () => {
     if (dialog.returnValue !== "pay") return;
     donate(state, animals, animal.id, days);
     save();
     render();
+    const receipt = $("pet-" + animal.id).querySelector(".receipt");
+    receipt.textContent = `Gift recorded · ${plural(q.days)} from you` +
+      (q.matchDays ? ` + ${plural(q.matchDays)} from the sponsor` : "") + ". No charge.";
+    receipt.hidden = false;
+    receipt.focus({preventScroll: true});
+    receipt.scrollIntoView({block: "nearest"});
   };
   dialog.returnValue = "";
   dialog.showModal();
 }
 
-$("advance").addEventListener("click", () => { advance(state, animals); save(); render(); });
+$("advance").addEventListener("click", () => {
+  advance(state, animals);
+  save();
+  render();
+  const event = state.events.at(-1);
+  $("payout").hidden = false;
+  $("payout").textContent = `Day ${state.day} · ${eventText(event)}`;
+  $("payout").scrollIntoView({block: "nearest"});
+});
 $("reset").addEventListener("click", () => {
+  $("payout").hidden = true;
   state = fresh();
   localStorage.removeItem(STORE);
   render();

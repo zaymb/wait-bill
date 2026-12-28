@@ -17,6 +17,7 @@
     <h1>How long will this one wait?</h1>
     <p class="lede">Describe an animal in your care. The model estimates how long it is likely to wait for a
       home and what that wait costs. Donors cover days of it.</p>
+    <a class="jump" href="#result">See the estimate ↓</a>
   </section>
 
   <main>
@@ -65,8 +66,9 @@
     </form>
 
     <section id="result" aria-live="polite">
+      <a class="jump" href="#pet">Edit the animal ↑</a>
       <h2>The wait</h2>
-      <p class="figure"><span id="days">–</span> <span class="unit">days in care, expected, in the first 100</span></p>
+      <p class="figure"><span id="days">–</span> <span class="unit">expected days in care out of 100</span></p>
       <p class="sub"><span id="still">–</span> chance of still waiting after 100 days</p>
 
       <ol id="bands" class="bands"></ol>
@@ -82,10 +84,10 @@
       </div>
       <p class="sub"><span id="coveredDays">0</span> of <span id="totalDays">–</span> days covered</p>
 
-      <div class="actions">
-        <button type="button" data-days="1">Cover a day</button>
-        <button type="button" data-days="7">Cover a week</button>
-        <button type="button" data-days="30">Cover a month</button>
+      <div class="actions" role="group" aria-label="Simulate covering care">
+        <button type="button" data-days="1">A day</button>
+        <button type="button" data-days="7">A week</button>
+        <button type="button" data-days="30">A month</button>
       </div>
       <p class="small">Payments here are simulated. Nothing is charged.</p>
     </section>

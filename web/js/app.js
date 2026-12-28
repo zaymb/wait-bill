@@ -1,7 +1,7 @@
 import { loadModel, showNotice, SYNTHETIC_NOTICE } from "./load.js";
 import { predict } from "./model.js";
 
-const BANDS = ["Same day", "Within a week", "Within a month", "Within three months", "Still waiting at 100 days"];
+const BANDS = ["Same day", "Days 1–7", "Days 8–30", "Days 31–90", "Still waiting at 100 days"];
 
 // Fields the form does not ask for yet, with neutral values.
 const DEFAULTS = { Breed2: 0, Color1: 1, Color2: 0, Color3: 0, FurLength: 1, Quantity: 1, Fee: 0, State: 41326, VideoAmt: 0 };
@@ -33,6 +33,13 @@ function render() {
   $("coveredDays").textContent = coveredDays;
   $("covered").style.width = `${(coveredDays / total) * 100}%`;
 
+  let last = 0;
+  for (const button of document.querySelectorAll("button[data-days]")) {
+    const n = Math.min(total - coveredDays, Number(button.dataset.days));
+    button.hidden = n === last;
+    button.textContent = n === 1 ? "A day" : n === 7 ? "A week" : n === 30 ? "A month" : `${n} days`;
+    last = n;
+  }
   $("bands").replaceChildren(
     ...dist.map((p, i) => {
       const li = document.createElement("li");
