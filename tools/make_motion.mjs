@@ -24,21 +24,52 @@ const clips = Object.entries(
   JSON.parse(readFileSync(join(ROOT, "tmp/voice/manifest.json"))),
 );
 const music = join(ROOT, "tmp/voice/music.mp3");
-let length = 0.38;
-const cues = clips.map(([line, { file, seconds }], i) => {
-  file = join(ROOT, "tmp/voice", basename(file));
-  const start = length;
-  length += seconds + ([9, 14, 23, 30, 33].includes(i + 1) ? 0.55 : 0.24);
-  return { line, file, start, seconds };
-});
-length = Math.ceil(length + 3.3);
-if (length > 180 || cues.length !== 34) throw Error("Check narration");
 for (const [bin, arg] of [
   [CHROME, "--version"],
   ["ffmpeg", "-version"],
   ["ffprobe", "-version"],
 ])
   if (spawnSync(bin, [arg]).status !== 0) throw Error(bin);
+const replacements = new Map([
+  [10, "10-petfinder-dot-my.mp3"],
+  [34, "34-closing-falling.mp3"],
+]);
+// Allow the payment confirmation and the second weekly settlement to read.
+const holds = new Map([
+  [21, 2.55],
+  [22, 2.87],
+]);
+let length = 0.38;
+const cues = clips.map(([line, { file, seconds }], i) => {
+  file = join(ROOT, "tmp/voice", basename(file));
+  if (replacements.has(i + 1)) {
+    file = join(OUT, "voice-fix", replacements.get(i + 1));
+    const probe = spawnSync(
+      "ffprobe",
+      [
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        file,
+      ],
+      { encoding: "utf8" },
+    );
+    if (probe.status || !(Number(probe.stdout) > 0))
+      throw Error("Missing voice edit: " + basename(file));
+    seconds = Number(probe.stdout);
+  }
+  const start = length;
+  console.log(i + 1, start.toFixed(3), basename(file));
+  length +=
+    seconds +
+    (holds.get(i + 1) ?? ([9, 14, 23, 30, 33].includes(i + 1) ? 0.55 : 0.24));
+  return { line, file, start, seconds };
+});
+length = Math.ceil(length + 3.3);
+if (length > 180 || cues.length !== 34) throw Error("Check narration");
 for (const file of [...cues.map((c) => c.file), music])
   if (!existsSync(file)) throw Error(basename(file));
 mkdirSync(OUT, { recursive: true });
@@ -165,7 +196,13 @@ try {
     const rects = await js(`(()=>{
  const root=${expr};if(!root.matches('dialog'))root.scrollIntoView({block:'center',behavior:'instant'});
  const box=e=>{const {x,y,width,height}=e.getBoundingClientRect();return [x,y,width,height]};
- return [box(root),...${JSON.stringify(fields)}.map(s=>box(root.querySelector(s)))];
+ return [box(root),...${JSON.stringify(fields)}.map(s=>{
+   const el=root.querySelector(s);
+   if(s!=='.left')return box(el);
+   const range=document.createRange();
+   range.selectNodeContents(el);
+   return box(range);
+ })];
  })()`);
     await sleep(230);
     const { data } = await cdp("Page.captureScreenshot", { format: "png" });
@@ -262,7 +299,7 @@ try {
       ",volume=0.155,afade=t=in:d=0.6,afade=t=out:st=" +
       (length - 3) +
       ":d=3[m];[vo][m]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[a]";
-    const output = join(OUT, "wait-bill-motion.mp4");
+    const output = join(OUT, "wait-bill-motion-v2.mp4");
     args.push(
       "-filter_complex",
       [...delays, mix].join(";"),

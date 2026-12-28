@@ -565,6 +565,15 @@
           t < 1.35 ? E(0, 1) : E(4.04, 0.5),
           t < 1.35,
         );
+        if (t > 4.04)
+          group(
+            640,
+            535,
+            0,
+            1,
+            () => tag("30 DAYS HELD    /    RM 90", 0, 0, 342),
+            E(4.04, 0.5),
+          );
       } else {
         shot("rotiBill", 881, 332, 488, 5, E(3.05, 0.78), true);
         face(9, 335, 240, 205);
@@ -572,24 +581,55 @@
         tag("NO SPONSOR MATCH", 335, 531, 281);
       }
     } else if (n === 22) {
-      heading("Pay for days in care");
-      let week = t < 1.45 ? 0 : t < 3 ? 1 : 2;
-      shot(
-        "week" + week,
-        640,
-        490,
-        1140,
-        week === 2 ? 2 : 1,
-        E(week === 1 ? 1.65 : week === 2 ? 3 : 0.24, 1),
-        week < 2,
-      );
+      heading("Uncle Lim’s weekly payout", "RM 3 per day in care");
+      // One click, then a visible settlement. The second week advances on the timeline.
+      const week1 = E(1.27, 1.24),
+        week2 = E(3.86, 1.32);
+      const days = Math.round(7 * week1) + Math.round(7 * week2);
       for (let i = 0; i < 14; i++) {
-        let p = ease((t - 0.12 - i * 0.2) / 0.44);
-        box(87 + i * 80, 239, 68, 93, p > 0.5 ? green : white, 9);
-        big(i + 1, 121 + i * 80, 288, 39, p > 0.5 ? white : ink);
+        const x = 99 + 76 * i + (i >= 7 ? 90 : 0);
+        const fill = i < days;
+        box(x, 236, 64, 79, fill ? green : white, 10);
+        big(i + 1, x + 32, 278, 36, fill ? white : ink);
       }
-      mid("Week 1", 360, 382, 26);
-      mid("Week 2", 920, 382, 26);
+      for (let i = 0; i < 2; i++) {
+        const x = 359 + 622 * i,
+          complete = days >= 7 * (i + 1);
+        if (complete) mark(x - 128, 366, 256, E(i ? 5.18 : 2.51, 0.45), 16);
+        mid(
+          "Week " + (i + 1) + (complete ? "   + RM 21" : ""),
+          x,
+          359,
+          29,
+          ink,
+        );
+      }
+      if (t < 2.62) {
+        shot(
+          t < 1.27 ? "week0" : "week1",
+          640,
+          498,
+          1140,
+          t < 1.27 ? 1 : 2,
+          t < 1.27 ? E(0.28, 0.93) : E(1.27, 0.48),
+          t < 1.27,
+        );
+      } else {
+        group(
+          640,
+          500 + 24 * (1 - E(2.62, 0.4)),
+          0,
+          1,
+          () => {
+            box(-537, -68, 1074, 136, white, 24);
+            face(0, -453, -2, 86);
+            txt("Day " + days, -366, 0, 43);
+            mid("Paid to the shelter", 33, 0, 29, soft);
+            big("RM " + days * 3, 381, 2, 64, green);
+          },
+          E(2.62, 0.4),
+        );
+      }
     } else {
       heading(
         "Uncle Lim’s first two weeks",
@@ -616,48 +656,73 @@
       return;
     }
     const a = at(24) - 2.06,
-      p = ease((at(25) + 0.12) / 1.33),
-      q = ease((at(26) + 0.14) / 1.1);
-    mid("16 unused days", 640, 126, 54, ink, 800);
-    if (n < 26) {
-      big("30 − 14", 921, 273, 92, green);
-      mid("funded days less days in care", 921, 364, 26, soft);
-    }
-    face(9, 315, 299, 166, -0.06);
-    mid("Roti", 315, 427, 31);
+      p = ease(at(25) / 1.25),
+      q = ease(at(26) / 1.1);
+    mid("16 unused days", 640, 119, 54, ink, 800);
+    mid("30 days funded  −  14 days in care", 640, 176, 26, soft, 550);
+    const leftX = mix(640, 339, p);
+    face(9, leftX, 283, 126, -0.05);
+    mid("Roti", leftX, 382, 29);
     group(
-      940,
-      299,
-      0.04,
-      0.8 + 0.2 * q,
+      946,
+      283,
+      0.025,
+      0.85 + 0.15 * q,
       () => {
-        face(0, 0, 0, 166);
-        mid("Uncle Lim", 0, 128, 31);
+        face(0, 0, 0, 126);
+        mid("Uncle Lim", 0, 99, 29);
       },
       q,
     );
+    // Day 14 was already paid. Keep each remaining day identifiable through the transfer.
     for (let i = 0; i < 16; i++) {
-      const left = i < 14,
-        b = left ? ease((at(25) - i * 0.037) / 0.87) : q;
-      const x = mix(190 + i * 60, left ? 86 + i * 35 : 920 + (i - 14) * 40, b),
-        y =
-          mix(524, left ? 491 : 491, b) -
-          Math.sin(b * Math.PI) * (left ? 44 : 115);
+      const grant = i < 14,
+        b = grant ? ease((at(25) - i * 0.026) / 0.89) : q;
+      const x = mix(130 + i * 68, grant ? 66 + i * 42 : 914 + (i - 14) * 64, b);
+      const y = mix(466, 455, b) - Math.sin(b * Math.PI) * 15;
       group(
         x,
         y,
-        0.12 * Math.sin(Math.PI * b),
-        0.66 + 0.34 * (1 - b),
+        0,
+        grant ? 1 - 0.3 * b : 1,
         () => {
-          box(-23, -30, 46, 60, white, 6, ink, 2);
-          box(-22, -29, 44, 13, b > 0.5 ? green : red, [5, 5, 0, 0]);
-          big("1", 0, 6, 30);
+          box(-28, -34, 56, 68, white, 7, ink, 2);
+          box(-27, -33, 54, 14, b > 0.5 ? green : red, [6, 6, 0, 0]);
+          big(i + 15, 0, 8, 33);
         },
-        ease((a - i * 0.048) / 0.34),
+        ease((a - i * 0.035) / 0.3),
       );
     }
-    group(315, 559, 0, 1, () => tag("14 DAYS   /   HOME GRANT", 0, 0, 333), p);
-    group(940, 559, 0, 1, () => tag("2 DAYS   /   TRANSFER", 0, 0, 303), q);
+    group(
+      640,
+      552,
+      0,
+      1,
+      () => tag("DAYS 15–30    /    RM 48", 0, 0, 310),
+      1 - p,
+    );
+    group(
+      339,
+      550,
+      0,
+      1,
+      () => {
+        tag("14 DAYS    /    RM 42", 0, -10, 282);
+        mid("Going-home grant", 0, 33, 23, green);
+      },
+      p,
+    );
+    group(
+      946,
+      550,
+      0,
+      1,
+      () => {
+        tag("2 DAYS    /    RM 6", 0, -10, 258);
+        mid("Transferred to Uncle Lim", 0, 33, 23, green);
+      },
+      q,
+    );
   }
   function ledger() {
     if (n === 27 || n === 28) {

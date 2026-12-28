@@ -1,9 +1,10 @@
-# Highlight edition · 2:40
+# Highlight edition · 2:44
 
 Run `node tools/make_motion.mjs` on macOS with Node 22+, Chrome, ffmpeg
 (libx264), ffprobe and the original 34 voice clips, manifest and music in
-`tmp/voice/`. Use `--proof` to review one frame per spoken line.
-The output is `tmp/video/wait-bill-motion.mp4`. Keep a copy outside that
+`tmp/voice/`. Use the revised reads in `tmp/video/voice-fix/` for clips 10
+(`10-petfinder-dot-my.mp3`) and 34 (`34-closing-falling.mp3`). Use `--proof` to review one frame per spoken line.
+The output is `tmp/video/wait-bill-motion-v2.mp4`. Keep a copy outside that
 directory before using the legacy recorder, which clears the directory.
 
 | Start | Picture |
@@ -11,13 +12,14 @@ directory before using the legacy recorder, which clears the directory.
 | 0:00 | Five portraits reverse order. Uncle Lim’s 77 days become RM 231. |
 | 0:20 | The full roster reveals two 77-day waits and Kaya at 29 days. |
 | 0:37 | Five time bands, grouped validation, calibration and the day-100 comparison. The four log losses come from the local executed notebook, as in the writeup. |
-| 1:02 | Median bill error before and after shelter correction, simulated year. |
-| 1:11 | Real demo checkout. Follow the care, match, fee and total, then simulate both gifts. |
-| 1:36 | Two weekly payouts. Show Uncle Lim’s 14 paid days and 46 held days. |
-| 1:47 | Roti goes home. Fourteen days go with him and two move to Uncle Lim. |
-| 2:01 | Highlight the corresponding entries in the browser ledger. |
-| 2:16 | First load, free and metered hosting costs and illustrative gifts. |
-| 2:33 | Demo and source URLs. |
+| 1:01 | Median bill error before and after shelter correction, simulated year. |
+| 1:10 | Real demo checkout. Follow the care, match, fee and total, then simulate both gifts. |
+| 1:34 | Hold on Roti’s confirmation. Leave 2.55 seconds between voice clips. |
+| 1:38 | One click starts the weekly timeline. Show RM 21 after seven days and RM 42 after fourteen. Show Uncle Lim’s 14 paid days and 46 held days. |
+| 1:51 | Roti goes home. Days 15–28 go with him (RM 42). Days 29–30 move to Uncle Lim (RM 6). |
+| 2:05 | Highlight the corresponding entries in the browser ledger. |
+| 2:20 | First load, free and metered hosting costs and illustrative gifts. |
+| 2:38 | Demo and source URLs. |
 
 ## Original recording notes
 
