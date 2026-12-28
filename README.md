@@ -98,28 +98,30 @@ Deployment Award.
   demo. The Pawpularity table shares no key
   with the profiles and its attributes have a cross-validated R2 of zero against
   its score, so it is not used.
-- Cost and funds: first load 140 KB compressed with the portraits, measured from the live demo, 0.4 GB per 1,000 monthly users,
+- Cost and funds: first load 142 KB compressed with the portraits, measured from the live demo, 0.425 GB per 1,000 monthly users,
   nothing on a free static host. At 1% of visitors giving, about RM 441 per 1,000
   visitors reaches shelters. The giving rate, gift mix and matched share are
   assumptions and are labelled as such.
-- `docs/writeup.md` is a full draft at just under 1,500 words (limit 1,500).
+- `docs/writeup.md` contains the submitted text (1,485 words in the Kaggle editor).
   `docs/video-script.md` is the shot list and narration for the 3-minute video.
-  `tools/make_motion.mjs` renders the video on the entry (2:44): animated cards and
+  `tools/make_motion.mjs` renders the redesigned demo (2:46): animated cards and
   redrawn charts cut together with recordings of the real page, timed to the
   narration. `tools/make_voice.py` asks ElevenLabs for a narration clip per caption
   (a stock voice) and an instrumental backing track. `tools/make_video.mjs` is the
   earlier plain screen recording. Output goes to `tmp/video/`, not committed.
-  The video is at <https://youtu.be/b4xK0sodBX8>.
-- Submitted to the hackathon on 28 Dec 2026 as the writeup "The Wait Bill"; it can be
-  edited until the deadline. The Kaggle notebook has run end to end there (2 min 44 s)
-  and is still private, so it is not yet linked from the writeup.
+  The video is at <https://youtu.be/V2B6voa1x3Y>.
+- [The Wait Bill](https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/the-wait-bill)
+  was submitted on 28 Dec 2026 and updated on 29 Dec with the redesigned demo,
+  video and public Kaggle notebook. The saved Kaggle run (2 min 44 s) predates
+  the redesign. Its hosting example uses the previous 140 KB page. The source
+  here uses the current 141,525-byte compressed payload.
 - `docs/media/` holds the writeup's card image (`card.png`, 1120x560, the cover padded to 2:1), the cover image (`cover.png`, 1280x720; `make_cover.mjs`
   writes `cover.html` from the roster and headless Chrome renders it) and six demo
   screenshots in the current look.
 - Live demo: <https://zaymb.github.io/wait-bill/>, deployed from `web/` by
-  `.github/workflows/pages.yml` on every push. Checked live on 28 Dec 2026: 16 animals and
-  portraits load, no third-party requests, 140 KB transferred. The notebook is at
-  <https://www.kaggle.com/code/oldfungus/the-wait-bill-how-long-a-shelter-animal-waits-an>. "The Wait Bill" is a working title.
+  `.github/workflows/pages.yml` on every push. Checked live on 29 Dec 2026: 16 animals and
+  portraits load, no third-party requests, 142 KB transferred. The notebook is at
+  <https://www.kaggle.com/code/oldfungus/the-wait-bill-how-long-a-shelter-animal-waits-an>.
 - Described on `how.html` but not built: a real gateway, held account, payouts,
   photo check-ins, donor messages, per-payer caps, refunds.
 

@@ -738,20 +738,20 @@ except FileNotFoundError:
 #
 # The model is a 307 KB JSON file (100 KB as the demo's host serves it) evaluated in the visitor's
 # browser. There is no server and no inference bill. The whole first load of the demo
-# is 140 KB compressed, portraits included, measured from the live demo.
+# is 142 KB compressed, portraits included, measured from the live demo.
 
 # %%
-FIRST_LOAD_KB = 140       # compressed bytes of the demo's first load, measured
+FIRST_LOAD_BYTES = 141525  # compressed bytes of the demo's first load, measured
 VISITS_PER_USER = 3       # assumption: uncached visits per monthly active user
 users = 1000
-transfer_gb = users * VISITS_PER_USER * FIRST_LOAD_KB / 1024 / 1024
+transfer_gb = users * VISITS_PER_USER * FIRST_LOAD_BYTES / 1_000_000_000
 cost = pd.DataFrame({
     "GitHub Pages, where the demo runs": {"monthly cost, USD": 0.0, "note": "free for public repositories; soft limit 100 GB a month"},
     "Cloudflare Pages, free plan": {"monthly cost, USD": 0.0, "note": "static requests are free and unmetered"},
     "Netlify, paid add-on rate": {"monthly cost, USD": transfer_gb * 0.13, "note": "about USD 0.13 per GB"},
     "Inference": {"monthly cost, USD": 0.0, "note": "runs in the browser"},
 }).T
-print(f"{transfer_gb:.2f} GB transferred per {users:,} monthly active users")
+print(f"{transfer_gb:.3f} GB transferred per {users:,} monthly active users")
 cost
 
 # %% [markdown]

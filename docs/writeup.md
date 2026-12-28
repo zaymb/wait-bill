@@ -1,10 +1,10 @@
 # The Wait Bill
 
-*Text of the Kaggle Writeup. Limit 1,500 words; Kaggle's counter reads 1,498 for the body below the links.*
+*Text of the Kaggle Writeup. Kaggle counted 1,485 words in the submitted body (limit 1,500).*
 
 **Subtitle:** Predict how long each shelter animal will wait, price the wait, and let donors pay it down, longest wait first.
 
-[Live demo](https://zaymb.github.io/wait-bill/), [notebook](https://www.kaggle.com/code/oldfungus/the-wait-bill-how-long-a-shelter-animal-waits-an), [code](https://github.com/zaymb/wait-bill), [video](https://youtu.be/b4xK0sodBX8)
+[Live demo](https://zaymb.github.io/wait-bill/), [notebook](https://www.kaggle.com/code/oldfungus/the-wait-bill-how-long-a-shelter-animal-waits-an), [code](https://github.com/zaymb/wait-bill), [video](https://youtu.be/V2B6voa1x3Y)
 
 ## The problem with "Donate now"
 
@@ -77,9 +77,9 @@ The demo never contacts PetFinder.my and ships no competition data, only tree st
 
 ## Cost and funds
 
-The model is a 307 KB file, 100 KB compressed, evaluated in the visitor's browser; the exported trees reproduce scikit-learn exactly. The whole first load, portraits included, is 140 KB. There is no server and no inference cost.
+The model is a 307 KB file, 100 KB compressed, evaluated in the visitor's browser; the exported trees reproduce scikit-learn exactly. The first load including portraits is 142 KB. Inference is free.
 
-Per 1,000 monthly active users at three uncached visits each, the site transfers 0.4 GB. On a free static host that costs nothing. At a paid rate of USD 0.13 per GB it costs five cents.
+For 1,000 monthly users at three uncached visits each, the site transfers 0.425 GB. Hosting is free on GitHub Pages or about six cents at USD 0.13 per GB.
 
 Funds depend on how many visitors give, which this data cannot tell us, so it is a stated assumption. With gifts split 30% a day, 50% a week and 20% a month (mean RM 29.40) and half of gifts landing on matched animals:
 
