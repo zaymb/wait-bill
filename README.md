@@ -106,11 +106,13 @@ Deployment Award.
   `docs/video-script.md` is the shot list and narration for the 3-minute video.
   `tools/make_video.mjs` records it from the real page in headless Chrome, with
   captions and no voice (2:50, written to `tmp/video/`, not committed).
-- `docs/media/` holds the cover image (`cover.png`, 1280x720; `make_cover.mjs`
+- `docs/media/` holds the writeup's card image (`card.png`, 1120x560, the cover padded to 2:1), the cover image (`cover.png`, 1280x720; `make_cover.mjs`
   writes `cover.html` from the roster and headless Chrome renders it) and six demo
   screenshots in the current look.
 - Live demo: <https://zaymb.github.io/wait-bill/>, deployed from `web/` by
-  `.github/workflows/pages.yml` on every push. "The Wait Bill" is a working title.
+  `.github/workflows/pages.yml` on every push. Checked live on 28 Dec 2026: 16 animals and
+  portraits load, no third-party requests, 140 KB transferred. The notebook is at
+  <https://www.kaggle.com/code/oldfungus/the-wait-bill-how-long-a-shelter-animal-waits-an>. "The Wait Bill" is a working title.
 - Described on `how.html` but not built: a real gateway, held account, payouts,
   photo check-ins, donor messages, per-payer caps, refunds.
 
