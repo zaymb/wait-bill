@@ -62,11 +62,14 @@ INK, ACCENT, SOFT = "#1d2a3a", "#b5452c", "#9aa3ad"
 
 def find(relative: str) -> Path:
     """Locate a competition file on Kaggle or in a local checkout."""
+    # Fixed depths only: a recursive search of the mounted competition folder walks tens
+    # of thousands of image files and takes ten minutes.
     for root in (Path("/kaggle/input"), Path("../data"), Path("data")):
         if root.exists():
-            hits = sorted(root.glob(f"*/{relative}")) or sorted(root.glob(relative)) or sorted(root.glob(f"**/{relative}"))
-            if hits:
-                return hits[0]
+            for depth in range(4):
+                hits = sorted(root.glob("*/" * depth + relative))
+                if hits:
+                    return hits[0]
     raise FileNotFoundError(relative)
 
 
