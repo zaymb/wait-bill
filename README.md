@@ -104,11 +104,12 @@ Deployment Award.
   assumptions and are labelled as such.
 - `docs/writeup.md` is a full draft at just under 1,500 words (limit 1,500).
   `docs/video-script.md` is the shot list and narration for the 3-minute video.
-  `tools/make_video.mjs` records it from the real page in headless Chrome with
-  captions. `tools/make_voice.py` asks ElevenLabs for a narration clip per caption
-  (a stock voice) and an instrumental backing track; the recorder times each scene
-  to its clip and mixes both in (2:46, written to `tmp/video/`, not committed).
-  The video is at <https://youtu.be/tVTxxi_UPzI>.
+  `tools/make_motion.mjs` renders the video on the entry (2:44): animated cards and
+  redrawn charts cut together with recordings of the real page, timed to the
+  narration. `tools/make_voice.py` asks ElevenLabs for a narration clip per caption
+  (a stock voice) and an instrumental backing track. `tools/make_video.mjs` is the
+  earlier plain screen recording. Output goes to `tmp/video/`, not committed.
+  The video is at <https://youtu.be/b4xK0sodBX8>.
 - Submitted to the hackathon on 28 Dec 2026 as the writeup "The Wait Bill"; it can be
   edited until the deadline. The Kaggle notebook has run end to end there (2 min 44 s)
   and is still private, so it is not yet linked from the writeup.

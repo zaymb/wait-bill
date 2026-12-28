@@ -58,16 +58,17 @@ def seconds(path: Path) -> float:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     script = lines() if "--music-only" not in sys.argv else []
+    spoken = [line.replace("PetFinder.my", "PetFinder dot my") for line in script]
     manifest = {}
     for i, text in enumerate(script):
         clip = OUT / f"{i + 1:02d}.mp3"
         audio = post(f"/text-to-speech/{VOICE}?output_format=mp3_44100_128", {
-            "text": text,
+            "text": spoken[i],
             "model_id": MODEL,
             "voice_settings": {"stability": 0.45, "similarity_boost": 0.75, "style": 0.25,
                                "use_speaker_boost": True, "speed": SPEED},
-            "previous_text": " ".join(script[max(0, i - 2):i]) or None,
-            "next_text": " ".join(script[i + 1:i + 2]) or None,
+            "previous_text": " ".join(spoken[max(0, i - 2):i]) or None,
+            "next_text": " ".join(spoken[i + 1:i + 2]) or None,
             "seed": 7,
         })
         clip.write_bytes(audio)

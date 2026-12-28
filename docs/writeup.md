@@ -4,7 +4,7 @@
 
 **Subtitle:** Predict how long each shelter animal will wait, price the wait, and let donors pay it down, longest wait first.
 
-[Live demo](https://zaymb.github.io/wait-bill/), [notebook](https://www.kaggle.com/code/oldfungus/the-wait-bill-how-long-a-shelter-animal-waits-an), [code](https://github.com/zaymb/wait-bill), [video](https://youtu.be/tVTxxi_UPzI)
+[Live demo](https://zaymb.github.io/wait-bill/), [notebook](https://www.kaggle.com/code/oldfungus/the-wait-bill-how-long-a-shelter-animal-waits-an), [code](https://github.com/zaymb/wait-bill), [video](https://youtu.be/b4xK0sodBX8)
 
 ## The problem with "Donate now"
 
