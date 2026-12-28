@@ -4,8 +4,11 @@
 Entries are first cut to 100 on this video, so the first 20 seconds carry the idea.*
 
 The video is made by `node tools/make_video.mjs`: it drives the real page in headless
-Chrome through the scenario below, with captions on screen and no voice, and writes
-`tmp/video/wait-bill-demo.mp4` (1920x1080, 2:50). The captions in that script are the
+Chrome through the scenario below with captions on screen, and writes
+`tmp/video/wait-bill-demo.mp4` (1920x1080, 2:46). `python3 tools/make_voice.py --music`
+first generates a narration clip for each caption and a backing track with ElevenLabs
+(needs `ELEVEN_API_KEY`); the recorder then times each scene to its clip and mixes the
+voice over the music. Without those files the video is silent. The captions in that script are the
 narration of record; they follow this table, shortened in places, with one line added
 after 0:55 on the per-shelter correction (notebook 6.5). The 2:30 shot is a card listing
 what the browser downloads, measured from the files, in place of a dev tools panel.

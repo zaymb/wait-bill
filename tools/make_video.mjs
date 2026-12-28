@@ -4,6 +4,10 @@
 //   node tools/make_video.mjs            writes tmp/video/wait-bill-demo.mp4
 //   node tools/make_video.mjs --quick    first scenes only, for checking the look
 //
+// If tmp/voice/manifest.json exists (python3 tools/make_voice.py), each caption is timed to
+// its narration clip and the clips are mixed in; tmp/voice/music.mp3, if present, goes
+// underneath. Without them the video is silent and captions are timed for reading.
+//
 // Needs Google Chrome and ffmpeg. The notebook scenes read notebook/out/wait_bill.html
 // (uv run python notebook/build.py --execute, then
 //  uv run jupyter nbconvert --to html notebook/out/wait_bill.executed.ipynb --output wait_bill.html).
@@ -129,6 +133,12 @@ await sleep(400);
 // ---------- recording primitives ----------
 const list = [];            // [file, seconds]
 let n = 0, clock = 0;
+const VOICE = existsSync(join(ROOT, "tmp/voice/manifest.json"))
+  ? JSON.parse(readFileSync(join(ROOT, "tmp/voice/manifest.json"), "utf8")) : null;
+const MUSIC = join(ROOT, "tmp/voice/music.mp3");
+const GAP = 0.3;            // silence between two narration lines
+const spoken = [];          // [clip, start second]
+let voiceEnd = 0;
 async function snap(seconds) {
   const { data } = await cdp("Page.captureScreenshot", { format: "jpeg", quality: 93 });
   const file = join(FRAMES, `f${String(++n).padStart(5, "0")}.jpg`);
@@ -150,10 +160,21 @@ async function go(path, zoom = 1) {
   await sleep(150);
 }
 async function caption(text) {
+  if (clock < voiceEnd + GAP && clock > 0) await hold(voiceEnd + GAP - clock);   // let the last line finish
   await js(`(() => { const c = document.getElementById("cap"); c.textContent = ${JSON.stringify(text ?? "")}; c.style.display = ${text ? '"block"' : '"none"'}; return 1; })()`);
+  const clip = text && VOICE?.[text];
+  if (clip) { spoken.push([clip.file, clock]); voiceEnd = clock + clip.seconds; }
+  else if (text && VOICE) throw new Error(`no narration clip for: ${text}`);
 }
-// Show a caption for as long as it takes to read.
-async function say(text, extra = 0) { await caption(text); await hold(Math.max(2.6, text.length / 15.5) + extra); }
+// Show a caption for as long as it takes to say (or, with no narration, to read).
+async function say(text, extra = 0) {
+  await caption(text);
+  await hold((VOICE ? VOICE[text].seconds : Math.max(2.6, text.length / 15.5)) + extra);
+}
+// After a caption and some action: stay until the line has been said.
+async function settle(reading = 3) {
+  await hold(VOICE ? Math.max(voiceEnd - clock, 0) + 0.15 : reading);
+}
 
 const scrollY = () => js(`${WIN}.scrollY`);
 async function scrollTo(y, seconds) {
@@ -213,7 +234,7 @@ const NB = "/notebook/out/wait_bill.html";
 async function film() {
   // Title
   await go("/docs/media/cover.html");
-  await hold(3.2);
+  await hold(2.6);
 
   // The idea
   await go("/web/index.html");
@@ -222,21 +243,22 @@ async function film() {
   const cal = await rectOf(`${petRow("Uncle Lim")}.querySelector(".cal")`);
   await caption("Every animal here has a predicted wait, and a bill for it.");
   await cursorTo(cal.x, cal.y, 1.2);
-  await hold(2.6);
+  await settle(2.6);
   await say("Uncle Lim, an old guard dog, is expected to spend 77 days in care.");
   await say("At three ringgit a day, that is his bill.");
   await hideCursor();
   await caption("Below him, everyone else, longest predicted wait first.");
   await scrollToEl(`${DOC}.getElementById("rest")`, 2.2, 40);
-  await hold(1.4);
+  await settle(1.4);
   if (QUICK) return;
 
   await caption("At the far end: Kaya, a one-month-old kitten. 29 days.");
   await scrollToEl(petRow("Kaya"), 3.2, 330);
-  await hold(2.6);
+  await settle(2.6);
   await caption("The animals nobody shares are the ones that cost a shelter most.");
   await scrollTo(0, 2.6);
-  await say("Here, they are at the top.", 0.4);
+  await settle(1.6);
+  await say("Here, they are at the top.", 0.3);
 
   // The data science
   await go(NB, 1.25);
@@ -244,51 +266,49 @@ async function film() {
   await say("The predictions come from a hazard model trained on fifteen thousand PetFinder.my profiles.");
   await caption("It is validated with every rescuer held out whole, and it beats three baselines.");
   await scrollToEl(nbOutput("5.-Validation:-hold-out-whole-rescuers", "table.dataframe"), 2.0, 170);
-  await hold(4.2);
+  await settle(4.2);
   await caption("When it says 60% chance of still waiting at 100 days, about 60% are.");
   await scrollToEl(nbOutput("6.1-Probabilities-that-mean-what-they-say", "img"), 2.0, 110);
-  await hold(3.6);
+  await settle(3.6);
   await caption("The third it ranks longest are still waiting half the time. The shortest third: one in nine.");
   await scrollToEl(nbOutput("6.2-A-ranking-that-finds-the-long-waits", "table.dataframe"), 2.0, 200);
-  await hold(4.6);
+  await settle(4.6);
   await caption("And a shelter's own record sharpens it: after a year of listing, bill error falls from 24% to 17%.");
   await scrollToEl(nbOutput("6.5-The-same-correction,-run-forward-in-time", "table.dataframe"), 2.2, 150);
-  await hold(4.6);
+  await settle(4.6);
 
   // Giving
   await go("/web/index.html");
   await caption("Cover a month for Uncle Lim.");
   await scrollToEl(petRow("Uncle Lim"), 1.4, 30);
-  await hold(0.8);
   await click(petButton("Uncle Lim", "A month"));
   await say("Ninety ringgit of care.");
   await say("A sponsor matches it, because he is in the third predicted to wait longest.");
   await say("The payment fee, one and a half percent, goes on top. All ninety reaches his care.");
   await caption("Nothing is charged in this demo.");
   await click(`${DOC}.querySelector('#checkout button[value="pay"]')`);
-  await hold(1.8);
+  await settle(1.8);
   await say("The gift is held, not handed over.");
   await hideCursor();
   await caption("A month for Roti too, further down. No sponsor match this time.");
   await scrollToEl(petRow("Roti"), 2.4, 200);
   await click(petButton("Roti", "A month"));
-  await hold(1.6);
+  await hold(1.0);
   await click(`${DOC}.querySelector('#checkout button[value="pay"]')`);
-  await hold(1.6);
+  await settle(1.6);
 
   // Time passes
   await hideCursor();
   await caption("Each week the shelter is paid for the days each animal was really there.");
   await scrollToEl(`${DOC}.querySelector(".tab")`, 2.4, 60);
-  await hold(1.0);
   await click(`${DOC}.getElementById("advance")`);
-  await hold(0.9);
+  await hold(0.6);
   await click(`${DOC}.getElementById("advance")`);
-  await hold(1.4);
+  await settle(1.4);
   await hideCursor();
   await caption("Two weeks on, it has been paid for fourteen days of Uncle Lim. The rest is still held.");
   await scrollTo(await topOf(petRow("Uncle Lim")) - 70, 1.8);
-  await hold(4.4);
+  await settle(4.4);
 
   // Adoption
   await caption("Now Roti is adopted, sixteen paid days early.");
@@ -296,12 +316,13 @@ async function film() {
   await click(`${petRow("Roti")}.querySelector(".went-home")`);
   await hideCursor();
   await scrollToEl(`${DOC}.getElementById("homeSection")`, 1.8, 120);
-  await hold(1.6);
+  await settle(1.6);
   await say("Fourteen go with him as a going-home grant, for vaccination and neutering.");
   await say("Two move to whoever is now waiting longest. The donor is told who.");
   await caption("Every movement is written down.");
   await scrollToEl(`${DOC}.getElementById("ledgerSection")`, 1.8, 60);
-  await hold(2.6);
+  await settle(2.6);
+  await hold(0.6);
 
   // Why it is safe
   await go("/web/how.html");
@@ -316,16 +337,16 @@ async function film() {
   await say("There is no server and no inference bill: a thousand visitors cost nothing to serve.");
   await go(NB, 1.25);
   await js(`${WIN}.scrollTo(0, ${await topOf(nbOutput("Funds-raised", "table.dataframe"))} - 170), 1`);
-  await say("If one visitor in a hundred gives, a thousand visitors send about 440 ringgit to shelters.", 0.6);
+  await say("If one visitor in a hundred gives, a thousand visitors send about 440 ringgit to shelters.", 0.4);
 
   // Close
   await go("/web/index.html");
   await js(`${WIN}.localStorage.clear(), 1`);
   await go("/web/index.html");
-  await say("The longest waits, paid for first.", 0.6);
+  await say("The longest waits, paid for first.", 0.5);
   await caption("");
   await go("/__end");
-  await hold(4.0);
+  await hold(3.6);
 }
 
 let failed = null;
@@ -338,9 +359,27 @@ if (failed) { console.error(failed); process.exit(1); }
 const concat = list.map(([f, s]) => `file '${f}'\nduration ${s.toFixed(5)}`).join("\n") + `\nfile '${list.at(-1)[0]}'\n`;
 writeFileSync(join(OUT, "frames.txt"), concat);
 const mp4 = join(OUT, QUICK ? "quick.mp4" : "wait-bill-demo.mp4");
-const enc = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", join(OUT, "frames.txt"),
-  "-vf", `fps=${FPS},scale=${W * SCALE}:${H * SCALE}:flags=lanczos,format=yuv420p`, "-c:v", "libx264", "-preset", "slow", "-crf", "18",
-  "-movflags", "+faststart", mp4], { stdio: "inherit" });
+const args = ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", join(OUT, "frames.txt")];
+const video = `[0:v]fps=${FPS},scale=${W * SCALE}:${H * SCALE}:flags=lanczos,format=yuv420p[v]`;
+let audio = [];
+if (spoken.length && !QUICK) {
+  for (const [file] of spoken) args.push("-i", file);
+  const music = existsSync(MUSIC);
+  if (music) args.push("-stream_loop", "-1", "-i", MUSIC);
+  const delayed = spoken.map(([, at], k) => `[${k + 1}:a]adelay=${Math.round(at * 1000)}:all=1[s${k}]`);
+  const voice = `${spoken.map((_, k) => `[s${k}]`).join("")}amix=inputs=${spoken.length}:normalize=0:dropout_transition=0[voice]`;
+  const bed = music
+    ? [`[${spoken.length + 1}:a]atrim=0:${clock.toFixed(2)},volume=0.16,afade=t=in:d=1.2,afade=t=out:st=${(clock - 3).toFixed(2)}:d=3[bed]`,
+       "[voice][bed]amix=inputs=2:normalize=0:dropout_transition=0,loudnorm=I=-16:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[a]"]
+    : ["[voice]loudnorm=I=-16:TP=-1.5:LRA=11,aformat=channel_layouts=stereo[a]"];
+  args.push("-filter_complex", [video, ...delayed, voice, ...bed].join(";"), "-map", "[v]", "-map", "[a]",
+    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", clock.toFixed(2));
+  audio = [`${spoken.length} narration clips${music ? ", music" : ""}`];
+} else {
+  args.push("-filter_complex", video, "-map", "[v]");
+}
+args.push("-c:v", "libx264", "-preset", "slow", "-crf", "18", "-movflags", "+faststart", mp4);
+const enc = spawnSync("ffmpeg", args, { stdio: "inherit" });
 if (enc.status !== 0) process.exit(enc.status ?? 1);
 rmSync(profile, { recursive: true, force: true });
-console.log(`${mp4}  ${clock.toFixed(1)} s, ${n} frames captured`);
+console.log(`${mp4}  ${clock.toFixed(1)} s, ${n} frames captured${audio.length ? ", " + audio[0] : ""}`);

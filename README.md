@@ -104,9 +104,11 @@ Deployment Award.
   assumptions and are labelled as such.
 - `docs/writeup.md` is a full draft at just under 1,500 words (limit 1,500).
   `docs/video-script.md` is the shot list and narration for the 3-minute video.
-  `tools/make_video.mjs` records it from the real page in headless Chrome, with
-  captions and no voice (2:50, written to `tmp/video/`, not committed).
-  The video is at <https://youtu.be/QX-aHk1CC2U>.
+  `tools/make_video.mjs` records it from the real page in headless Chrome with
+  captions. `tools/make_voice.py` asks ElevenLabs for a narration clip per caption
+  (a stock voice) and an instrumental backing track; the recorder times each scene
+  to its clip and mixes both in (2:46, written to `tmp/video/`, not committed).
+  The video is at <https://youtu.be/tVTxxi_UPzI>.
 - Submitted to the hackathon on 28 Dec 2026 as the writeup "The Wait Bill"; it can be
   edited until the deadline. The Kaggle notebook has run end to end there (2 min 44 s)
   and is still private, so it is not yet linked from the writeup.
@@ -210,5 +212,6 @@ From the official rules and overview, read 26-28 Dec 2026:
 ## Licence
 
 Code is under the MIT licence (`LICENSE`). The pet portraits in `web/img/pets/` are
-from DiceBear's Dogs and Cats sets, CC0 1.0. The competition data is not in this
+from DiceBear's Dogs and Cats sets, CC0 1.0. The video's narration and music were
+generated with ElevenLabs under a paid plan; the audio files are not in this repository. The competition data is not in this
 repository and is not covered by either.
