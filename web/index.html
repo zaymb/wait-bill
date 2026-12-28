@@ -14,28 +14,26 @@
   <p id="notice" class="notice" hidden></p>
 
   <section class="hero">
-    <h1>The ones who wait longest</h1>
-    <p class="lede">Most adoption pages put the animals most likely to find a home at the top. This one is
-      sorted the other way. Each animal has a predicted wait and a bill for it, and you can cover a day,
-      a week or a month.</p>
-    <p class="small">A prototype. The shelter and its animals are invented, and payments are simulated.</p>
+    <h1>Cover the <span>longest waits</span> first</h1>
+    <p class="lede">Pets are ranked by predicted wait. Cover their care for <strong id="daily"></strong> a day.</p>
+    <p class="small">Demo shelter · Fictional pets · No real payments</p>
   </section>
 
   <ol id="roster" class="roster" aria-live="polite"></ol>
 
   <dl class="tab" aria-live="polite">
-    <div><dt>days of care this shelter expects to pay for, at <span id="rate"></span> a day</dt><dd id="sumDays">–</dd></div>
+    <div><dt>expected days at <span id="rate"></span> a day</dt><dd id="sumDays">–</dd></div>
     <div><dt>days covered so far</dt><dd id="sumCovered">0</dd></div>
     <div><dt>held for days not yet spent</dt><dd id="sumHeld">–</dd></div>
     <div><dt>paid to the shelter</dt><dd id="sumPaid">–</dd></div>
-    <div><dt>left in the sponsor's matching pool</dt><dd id="sumPool">–</dd></div>
-    <div><dt>days the shelter paid for itself</dt><dd id="sumUnpaid">–</dd></div>
+    <div><dt>left in the sponsor pool</dt><dd id="sumPool">–</dd></div>
+    <div><dt>days paid by the shelter</dt><dd id="sumUnpaid">–</dd></div>
   </dl>
   <p class="key"><i></i>paid to the shelter<i></i>held for days ahead</p>
 
+  <p id="payout" role="status" hidden></p>
   <section class="demo" aria-label="Demo controls">
-    <p><strong>Demo clock: day <span id="clock">0</span>.</strong> Time does not pass on its own in this prototype.
-      Advancing a week runs the weekly payout. “Went home” under an animal marks it as adopted today.</p>
+    <p><strong>Demo clock: day <span id="clock">0</span>.</strong> Advance to pay for actual days in care. Select “Went home” to simulate adoption.</p>
     <button type="button" id="advance" class="ghost">Advance a week</button>
   </section>
 
@@ -55,24 +53,25 @@
     Pet portraits: DiceBear Dogs and Cats, CC0 1.0.
     <button type="button" id="reset" class="link">Start the demo again</button></p>
 
-  <dialog id="checkout">
+  <dialog id="checkout" aria-labelledby="checkoutTitle">
     <form method="dialog">
-      <h2>Cover <span id="coDays"></span> for <span id="coName"></span></h2>
+      <h2 id="checkoutTitle">Cover <span id="coDays"></span> for <span id="coName"></span></h2>
       <table class="bill">
         <tbody>
           <tr><th scope="row" id="coCareLabel"></th><td id="coCare"></td></tr>
-          <tr id="coMatchRow"><th scope="row" id="coMatchLabel"></th><td>paid by the sponsor</td></tr>
+          <tr id="coMatchRow"><th scope="row" id="coMatchLabel"></th><td id="coMatch"></td></tr>
           <tr><th scope="row">DuitNow QR fee, 1.5%</th><td id="coFee"></td></tr>
         </tbody>
         <tfoot>
           <tr><th scope="row">You pay</th><td id="coTotal"></td></tr>
         </tfoot>
       </table>
+      <p id="coSummary"></p>
       <p class="small" id="coPromise"></p>
-      <p class="small">Simulated payment. Pressing Pay records the days on this page and charges nothing.</p>
+      <p class="small">Demo only. No money will be charged.</p>
       <div class="actions">
-        <button value="pay">Pay</button>
         <button value="cancel" class="ghost">Cancel</button>
+        <button value="pay">Simulate payment</button>
       </div>
     </form>
   </dialog>
